@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TravelGo | Find Hotels</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: Arial, sans-serif; background: #f4f7fa; color: #162e41; }
+    header { background: #fff; border-bottom: 1px solid #dce5ec; }
+    nav { max-width: 1080px; margin: auto; padding: 20px; display: flex; align-items: center; justify-content: space-between; gap: 18px; flex-wrap: wrap; }
+    .logo { color: #183f71; font-size: 25px; font-weight: bold; text-decoration: none; }
+    .logo span { color: #087d7e; }
+    nav a { color: #183f71; text-decoration: none; }
+    nav .links { display: flex; flex-wrap: wrap; gap: 22px; }
+    main { max-width: 1080px; margin: 0 auto; padding: 32px 20px; }
+    h1 { margin: 0 0 10px; font-size: 32px; }
+    .intro { color: #536779; margin: 0 0 24px; }
+    .filters { display: grid; grid-template-columns: 2fr 1fr 1fr auto; gap: 14px; background: white; padding: 20px; border-radius: 12px; border: 1px solid #dce5ec; align-items: end; }
+    label { font-size: 14px; font-weight: bold; display: block; margin-bottom: 7px; }
+    input, select, button { font: inherit; padding: 11px; border: 1px solid #bacbd7; border-radius: 7px; width: 100%; min-width: 0; }
+    button { cursor: pointer; background: #087d7e; border-color: #087d7e; color: white; font-weight: bold; }
+    input:focus, select:focus, button:focus-visible, a:focus-visible { outline: 3px solid #90d7d3; outline-offset: 2px; }
+    #status { margin: 22px 0 14px; color: #536779; }
+    .hotels { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr)); gap: 16px; }
+    .hotel { background: white; border: 1px solid #dce5ec; border-radius: 12px; padding: 20px; }
+    .hotel h2 { font-size: 20px; margin: 0 0 7px; }
+    .city { color: #536779; margin: 0 0 15px; }
+    .price { font-size: 18px; font-weight: bold; color: #087d7e; margin: 12px 0; }
+    details { border-top: 1px solid #e0e8ef; padding-top: 12px; margin-top: 15px; }
+    summary { cursor: pointer; font-weight: bold; color: #183f71; }
+    .room { font-size: 14px; padding: 10px 0; margin: 0; border-bottom: 1px solid #e0e8ef; }
+    @media(max-width: 680px) { .filters { grid-template-columns: 1fr; } main { padding-top: 22px; } }
+  </style>
+</head>
+<body>
+  <header>
+    <nav aria-label="Main navigation">
+      <a class="logo" href="index.html">Travel<span>Go</span></a>
+      <div class="links">
+        <a href="index.html">Home</a>
+        <a href="hotels.html" aria-current="page">Hotels</a>
+        <a href="reservations.html">My Reservations</a>
+      </div>
+    </nav>
+  </header>
+  <main>
+    <h1>Find your hotel</h1>
+    <p class="intro">Browse hotels and filter by destination and nightly budget.</p>
+    <form class="filters" id="filters">
+      <div>
+        <label for="search">Hotel name or destination</label>
+        <input id="search" type="search" placeholder="Search hotels or cities">
+      </div>
+      <div>
+        <label for="city">City</label>
+        <select id="city"><option value="">All cities</option></select>
+      </div>
+      <div>
+        <label for="budget">Maximum price per night</label>
+        <input id="budget" type="number" min="0" step="0.01" placeholder="Any price">
+      </div>
+      <button type="reset">Clear filters</button>
+    </form>
+    <p id="status" role="status" aria-live="polite">Loading hotels...</p>
+    <section class="hotels" id="hotels" aria-label="Hotel search results"></section>
+  </main>
+  <script>
+    // Local development uses the existing Express server at port 5000.
+    // When deployed with the frontend served by Express, use the same origin.
+    const isLocal = location.protocol === "file:" ||
+      (["localhost", "127.0.0.1"].includes(location.hostname) && location.port !== "5000");
+    const API = isLocal ? "http://localhost:5000" : location.origin;
+    const search = document.getElementById("search");
+    const city = document.getElementById("city");
+    const budget = document.getElementById("budget");
+    const status = document.getElementById("status");
+    const results = document.getElementById("hotels");
+    const params = new URLSearchParams(location.search);
+    search.value = params.get("city") || "";
+    let hotels = [];
+    let ready = false;
+
+    function normalize(value) {
+      return String(value ?? "").trim().toLowerCase();
+    }
+
+    function minimumPrice(rooms) {
+      const prices = rooms
+        .filter(room => room.price_per_night !== null && room.price_per_night !== undefined && String(room.price_per_night).trim() !== "")
+        .map(room => Number(room.price_per_night))
+        .filter(price => Number.isFinite(price) && price >= 0);
+      return prices.length ? Math.min(...prices) : null;
+    }
+
+    function filterHotels(items, query, chosenCity, maximum) {
+      const term = normalize(query);
+      const selected = normalize(chosenCity);
+      const limit = String(maximum).trim() === "" ? null : Number(maximum);
+      return items.filter(hotel => {
+        const matchesSearch = normalize(hotel.name).includes(term) || normalize(hotel.city).includes(term);
+        const matchesCity = !selected || normalize(hotel.city) === selected;
+        const matchesBudget = limit === null ||
+          (Number.isFinite(limit) && limit >= 0 && hotel.minimumPrice !== null &&
+           hotel.minimumPrice <= limit);
+        return matchesSearch && matchesCity && matchesBudget;
+      });
+    }
+
+    async function getJSON(path) {
+      const response = await fetch(API + path);
+      if (!response.ok) throw new Error("Request failed");
+      const data = await response.json();
+      if (!Array.isArray(data)) throw new Error("Unexpected server response");
+      return data;
+    }
+
+    function addText(parent, tag, content, className) {
+      const element = document.createElement(tag);
+      element.textContent = content;
+      if (className) element.className = className;
+      parent.appendChild(element);
+      return element;
+    }
+
+    function formatPrice(price) {
+      return Number(price).toLocaleString("en-US", { maximumFractionDigits: 2 });
+    }
+
+    function renderHotels() {
+      if (!ready) return;
+      const filtered = filterHotels(hotels, search.value, city.value, budget.value);
+      results.replaceChildren();
+      status.textContent = filtered.length
+        ? filtered.length + " of " + hotels.length + " hotels found"
+        : "No hotels match your filters.";
+      for (const hotel of filtered) {
+        const card = document.createElement("article");
+        card.className = "hotel";
+        addText(card, "h2", hotel.name || "Unnamed hotel");
+        addText(card, "p", hotel.city || "Location not listed", "city");
+        addText(card, "p", hotel.minimumPrice === null
+          ? "Price unavailable"
+          : "From " + formatPrice(hotel.minimumPrice) + " / night", "price");
+        const details = document.createElement("details");
+        addText(details, "summary", "View room prices");
+        const max = budget.value === "" ? null : Number(budget.value);
+        const rooms = hotel.rooms.filter(room => {
+          if (max === null) return true;
+          const price = minimumPrice([room]);
+          return price !== null && price <= max;
+        });
+        if (!rooms.length) addText(details, "p", "No matching room prices available.");
+        for (const room of rooms) {
+          const price = minimumPrice([room]);
+          const label = (room.room_type || "Room") + " — " +
+            (price === null ? "Price unavailable" : formatPrice(price) + " / night") +
+            (room.capacity ? " · Up to " + room.capacity + " guests" : "");
+          addText(details, "p", label, "room");
+        }
+        card.appendChild(details);
+        results.appendChild(card);
+      }
+    }
+
+    async function loadHotels() {
+      try {
+        const list = await getJSON("/hotels");
+        hotels = await Promise.all(list.map(async hotel => {
+          let rooms = [];
+          try {
+            rooms = await getJSON("/hotels/" + encodeURIComponent(hotel.id) + "/rooms");
+          } catch (error) {
+            // A single unavailable room list should not prevent browsing other hotels.
+          }
+          return { ...hotel, rooms, minimumPrice: minimumPrice(rooms) };
+        }));
+        const cities = [...new Set(hotels.map(hotel => String(hotel.city || "").trim()).filter(Boolean))].sort();
+        for (const name of cities) {
+          const option = document.createElement("option");
+          option.value = name;
+          option.textContent = name;
+          city.appendChild(option);
+        }
+        ready = true;
+        renderHotels();
+      } catch (error) {
+        status.textContent = "Could not load hotels. Make sure the TravelGo server and database are running.";
+      }
+    }
+
+    [search, city, budget].forEach(field => field.addEventListener("input", renderHotels));
+    document.getElementById("filters").addEventListener("submit", event => event.preventDefault());
+    document.getElementById("filters").addEventListener("reset", () => setTimeout(renderHotels, 0));
+    loadHotels();
+  </script>
+</body>
+</html>
