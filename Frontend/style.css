@@ -486,3 +486,82 @@ button:disabled,
     color: #e0a100 !important;
     letter-spacing: 1px;
 }
+
+/* ---------- FEATURE 3: BOOKING SUMMARY (Ahmed) ---------- */
+.booking-layout {
+    display: flex;
+    gap: 30px;
+    justify-content: center;
+    align-items: flex-start;
+    padding: 50px 8%;
+    flex-wrap: wrap;
+}
+
+.booking-layout .auth-container {
+    margin: 0;
+    flex: 1;
+    min-width: 300px;
+}
+
+.booking-summary {
+    background: white;
+    border-radius: 14px;
+    box-shadow: 0 4px 25px rgba(0, 0, 0, 0.08);
+    overflow: hidden;
+    width: 380px;
+    max-width: 100%;
+}
+
+
+.summary-details {
+    padding: 25px;
+    line-height: 1.9;
+}
+
+.summary-details h2 {
+    color: #168bce;
+}
+
+.summary-label {
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    font-size: 12px;
+    color: #8a96a8;
+}
+
+.summary-policy {
+    color: #1e8e5a;
+    font-size: 14px;
+    margin-top: 8px;
+}
+
+.price-breakdown {
+    background: #f4f8fc;
+    border-radius: 8px;
+    padding: 15px;
+    margin-bottom: 15px;
+    text-align: left;
+    color: #526078;
+}
+
+.price-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 4px 0;
+}
+
+.price-total {
+    border-top: 1px solid #dce3ec;
+    margin-top: 6px;
+    padding-top: 10px;
+    font-weight: bold;
+    font-size: 18px;
+    color: #17243a;
+}
+
+@media (max-width: 768px) {
+    .booking-summary {
+        width: 100%;
+    }
+}

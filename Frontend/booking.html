@@ -3,28 +3,41 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>TravelGo | Booking</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
     <header id="site-header"></header>
 
-    <div class="auth-container">
-        <h1>Complete Your Booking</h1>
+    <main class="booking-layout">
+        <!-- Feature 3 (Ahmed): what you are booking -->
+        <aside id="booking-summary" class="booking-summary">
+            <p>Loading room...</p>
+        </aside>
 
-        <label>Check In</label>
-        <input type="date" id="checkIn">
+        <div class="auth-container booking-form">
+            <h1>Complete Your Booking</h1>
 
-        <label>Check Out</label>
-        <input type="date" id="checkOut">
+            <label for="checkIn">Check In</label>
+            <input type="date" id="checkIn">
 
-        <label>Number of Guests</label>
-        <input type="number" id="guests" min="1" value="1">
+            <label for="checkOut">Check Out</label>
+            <input type="date" id="checkOut">
 
-        <button onclick="createBooking()">Confirm Booking</button>
-        <p id="message"></p>
-        <a href="hotels.html">Back to Hotels</a>
-    </div>
+            <label for="guests">Number of Guests</label>
+            <input type="number" id="guests" min="1" value="1">
+
+            <!-- Feature 3 (Ahmed): live price calculator -->
+            <div id="price-breakdown" class="price-breakdown">
+                Choose your dates to see the total price.
+            </div>
+
+            <button id="confirmButton" onclick="createBooking()">Confirm Booking</button>
+            <p id="message"></p>
+            <a id="backLink" href="hotels.html">Back to Hotels</a>
+        </div>
+    </main>
 
     <script src="config.js"></script>
     <script src="nav.js"></script>
