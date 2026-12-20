@@ -6,6 +6,11 @@
 
 require("dotenv").config({ quiet: true });
 
+if (!process.env.JWT_SECRET) {
+    console.error("Missing JWT_SECRET. Copy .env.example to .env and fill it in.");
+    process.exit(1);
+}
+
 const fs = require("fs");
 const path = require("path");
 const express = require("express");
