@@ -1,6 +1,7 @@
 // Owners: Ahmed Adel Eshak - Feature 3 (Booking Summary)
 //         Muhammed Majdi Bdair - Feature 1 (Availability) + Feature 7 (Confirmation)
 //
+// GET  /rooms/:id       room + hotel information for the booking summary
 // POST /reservations    create a reservation (needs login)
 
 const express = require("express");
@@ -9,6 +10,23 @@ const { authenticate } = require("../middleware/auth");
 const { validateStayDates, nightsBetween } = require("../utils/dates");
 
 const router = express.Router();
+
+// ROOM SUMMARY
+router.get("/rooms/:id", async (req, res) => {
+    const [rooms] = await pool.query(
+        `SELECT r.id, r.hotel_id, r.room_type, r.price_per_night, r.capacity,
+                h.name AS hotel_name, h.city, h.address, h.rating
+         FROM rooms r
+         JOIN hotels h ON h.id = r.hotel_id
+         WHERE r.id = ?`,
+        [req.params.id]
+    );
+
+    if (rooms.length === 0) {
+        return res.status(404).json({ message: "Room not found" });
+    }
+    res.json(rooms[0]);
+});
 
 // CREATE RESERVATION
 router.post("/reservations", authenticate, async (req, res) => {
