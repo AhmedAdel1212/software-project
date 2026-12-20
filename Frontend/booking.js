@@ -1,8 +1,6 @@
-
-const API = "http://localhost:5000";
+// Needs config.js (login session + apiFetch)
 
 async function createBooking() {
-    const user = JSON.parse(localStorage.getItem("travelgoUser") || "null");
     const params = new URLSearchParams(window.location.search);
     const roomId = params.get("room_id");
 
@@ -11,8 +9,8 @@ async function createBooking() {
     const guests = Number(document.getElementById("guests").value);
     const message = document.getElementById("message");
 
-    if (!user) {
-        message.textContent = "Please login before booking.";
+    if (!isLoggedIn()) {
+        redirectToLogin();
         return;
     }
 
@@ -27,26 +25,22 @@ async function createBooking() {
     }
 
     try {
-        const response = await fetch(`${API}/reservations`, {
+        const data = await apiFetch("/reservations", {
             method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({
-                user_id: user.id,
+            body: {
                 room_id: Number(roomId),
                 check_in: checkIn,
                 check_out: checkOut,
                 guests: guests
-            })
+            }
         });
 
-        const data = await response.json();
-        message.textContent = data.message;
-
-        if (response.ok) {
-            message.textContent =
-                `Booking successful! Total price: ${data.totalPrice}`;
-        }
+        message.textContent = `Booking successful! Total price: ${data.totalPrice}`;
     } catch (error) {
-        message.textContent = "Cannot connect to server.";
+        if (error.status === 401) {
+            redirectToLogin();
+            return;
+        }
+        message.textContent = error.message;
     }
 }

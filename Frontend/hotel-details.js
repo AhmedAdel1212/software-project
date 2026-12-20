@@ -1,5 +1,4 @@
-
-const API = "http://localhost:5000";
+const API = API_URL; // from config.js
 
 const params = new URLSearchParams(window.location.search);
 const hotelId = params.get("id");

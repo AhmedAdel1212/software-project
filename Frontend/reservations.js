@@ -1,20 +1,15 @@
-const API = "http://localhost:5000";
+// Needs config.js (login session + apiFetch)
 
 async function loadReservations() {
-    const user = JSON.parse(localStorage.getItem("travelgoUser") || "null");
     const list = document.getElementById("reservations-list");
 
-    if (!user) {
+    if (!isLoggedIn()) {
         list.textContent = "Please login to view your reservations.";
         return;
     }
 
     try {
-        const response = await fetch(`${API}/reservations/user/${user.id}`);
-
-        if (!response.ok) throw new Error("Could not load reservations");
-
-        const reservations = await response.json();
+        const reservations = await apiFetch("/reservations/me");
         list.innerHTML = "";
 
         if (reservations.length === 0) {
@@ -54,36 +49,25 @@ async function loadReservations() {
         });
 
     } catch (error) {
+        if (error.status === 401) {
+            redirectToLogin();
+            return;
+        }
         list.textContent = error.message;
     }
 }
 
 async function cancelReservation(id, card) {
-    const user = JSON.parse(localStorage.getItem("travelgoUser") || "null");
-
-    if (!user || !confirm("Are you sure you want to cancel this reservation?")) {
+    if (!isLoggedIn() || !confirm("Are you sure you want to cancel this reservation?")) {
         return;
     }
 
     try {
-        const response = await fetch(`${API}/reservations/${id}`, {
-            method: "DELETE",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({ user_id: user.id })
-        });
-
-        const data = await response.json();
-
-        if (!response.ok) {
-            alert(data.message);
-            return;
-        }
-
+        const data = await apiFetch(`/reservations/${id}`, { method: "DELETE" });
         card.remove();
         alert(data.message);
-
     } catch (error) {
-        alert("Cannot connect to server.");
+        alert(error.message);
     }
 }
 

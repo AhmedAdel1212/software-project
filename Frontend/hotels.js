@@ -1,5 +1,4 @@
-
-const API_URL = "http://localhost:5000";
+// API_URL comes from config.js
 
 const hotelsList = document.getElementById("hotels-list");
 
