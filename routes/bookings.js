@@ -1,18 +1,21 @@
 // Owners: Ahmed Adel Eshak - Feature 3 (Booking Summary)
 //         Muhammed Majdi Bdair - Feature 1 (Availability) + Feature 7 (Confirmation)
 //
-// POST /reservations    create a reservation
+// POST /reservations    create a reservation (needs login)
 
 const express = require("express");
 const pool = require("../db");
+const { authenticate } = require("../middleware/auth");
 
 const router = express.Router();
 
 // CREATE RESERVATION
-router.post("/reservations", async (req, res) => {
-    const { user_id, room_id, check_in, check_out, guests } = req.body;
+router.post("/reservations", authenticate, async (req, res) => {
+    // The user comes from the token, never from the request body,
+    // so nobody can book in someone else's name.
+    const { room_id, check_in, check_out, guests } = req.body;
 
-    if (!user_id || !room_id || !check_in || !check_out || !guests) {
+    if (!room_id || !check_in || !check_out || !guests) {
         return res.status(400).json({ message: "All fields are required" });
     }
 
@@ -44,7 +47,7 @@ router.post("/reservations", async (req, res) => {
         `INSERT INTO reservations
          (user_id, room_id, check_in, check_out, guests, total_price)
          VALUES (?, ?, ?, ?, ?, ?)`,
-        [user_id, room_id, check_in, check_out, guests, totalPrice]
+        [req.user.id, room_id, check_in, check_out, guests, totalPrice]
     );
 
     res.status(201).json({
