@@ -1,0 +1,6 @@
+node_modules/
+.env
+desktop.ini
+*.log
+database/backups/
+handoff/
