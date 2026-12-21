@@ -1,0 +1,23 @@
+{
+  "name": "travelgo",
+  "version": "2.0.0",
+  "description": "TravelGo - hotel search and booking website (Node.js, Express, MySQL)",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "test": "echo \"Use the checklist in docs/TESTING.md\" && exit 0",
+    "create-admin": "node utils/create-admin.js"
+  },
+  "keywords": [],
+  "author": "TravelGo Team",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "bcryptjs": "^3.0.3",
+    "cors": "^2.8.6",
+    "dotenv": "^18.0.10",
+    "express": "^5.3.0",
+    "mysql2": "^3.26.0"
+  }
+}
