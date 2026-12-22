@@ -1,0 +1,145 @@
+
+
+.voucher-page {
+    max-width: 820px;
+    margin: 40px auto;
+    padding: 0 20px;
+}
+
+.voucher {
+    background: white;
+    border-radius: 14px;
+    padding: 35px;
+    box-shadow: 0 4px 25px rgba(0, 0, 0, 0.08);
+    border-top: 6px solid #168bce;
+}
+
+.voucher-cancelled {
+    border-top-color: #c0392b;
+}
+
+.voucher-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 20px;
+    padding-bottom: 20px;
+    border-bottom: 1px dashed #dce3ec;
+    margin-bottom: 20px;
+}
+
+.voucher-code-box {
+    text-align: right;
+}
+
+.voucher-code {
+    font-family: "Courier New", monospace;
+    font-size: 28px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    color: #17243a;
+}
+
+.voucher-title {
+    color: #168bce;
+    margin: 15px 0 25px;
+}
+
+.voucher-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px 30px;
+    margin: 20px 0 25px;
+}
+
+.voucher-grid h3 {
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: #68768b;
+    margin-bottom: 6px;
+}
+
+.voucher-grid p {
+    line-height: 1.6;
+}
+
+.voucher-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 20px;
+}
+
+.voucher-table th,
+.voucher-table td {
+    padding: 12px 10px;
+    border-bottom: 1px solid #eef2f7;
+    text-align: left;
+}
+
+.voucher-table td {
+    text-align: right;
+}
+
+.voucher-total th,
+.voucher-total td {
+    font-size: 18px;
+    font-weight: bold;
+    color: #17243a;
+    border-bottom: none;
+}
+
+.voucher-footer {
+    line-height: 1.7;
+    font-size: 14px;
+}
+
+.voucher-actions {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-top: 25px;
+}
+
+.voucher-actions button {
+    background: #168bce;
+    color: white;
+    border: none;
+    padding: 12px 20px;
+    border-radius: 7px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+@media (max-width: 600px) {
+    .voucher-header,
+    .voucher-grid {
+        grid-template-columns: 1fr;
+        flex-direction: column;
+    }
+
+    .voucher-code-box {
+        text-align: left;
+    }
+}
+
+/* PRINT: only the voucher, no navbar or buttons */
+@media print {
+    body {
+        background: white;
+    }
+
+    .no-print {
+        display: none !important;
+    }
+
+    .voucher-page {
+        margin: 0;
+        max-width: none;
+    }
+
+    .voucher {
+        box-shadow: none;
+        border: 1px solid #ccc;
+    }
+}
