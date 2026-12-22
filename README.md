@@ -107,6 +107,7 @@ middleware/      JWT login and admin checks
 utils/           shared helpers (dates, tokens, availability, admin script)
 database/        schema.sql, seed.sql and extra data scripts
 Frontend/        website pages, scripts and styles
+docs/            requirements, diagrams, API, milestones, Scrum notes
 ```
 
 ## 🔌 API Overview
@@ -123,11 +124,37 @@ Frontend/        website pages, scripts and styles
 | GET | `/hotels/:id/images` | Hotel and room photos | – |
 | GET | `/hotels/:id/reviews` | Reviews and rating | – |
 | POST | `/reviews` | Add a review | User |
+| GET | `/rooms/:id` | Room details for the booking page | – |
+| POST | `/reservations` | Book a room (live price, no double booking) | User |
 | GET | `/reservations/me` | My bookings (upcoming, past, cancelled) | User |
 | PATCH | `/reservations/:id/cancel` | Cancel a booking | User |
 | GET | `/reservations/:id/voucher` | Printable booking voucher | User |
 | GET, POST, DELETE | `/favorites` | Wishlist / saved hotels | User |
 | GET, POST, PUT, PATCH, DELETE | `/admin/...` | Stats, hotels, rooms, images, reservations | Admin |
+
+Full details: [docs/API.md](docs/API.md)
+
+## 📚 Documentation
+
+| Document | Contents |
+|---|---|
+| [SRS](docs/SRS.md) | Software Requirements Specification |
+| [Technical documentation](docs/TECHNICAL.md) | Architecture, security, business rules, configuration |
+| [API](docs/API.md) | Every endpoint |
+| [Use case diagram](docs/diagrams/use-case.md) | Actors and use cases |
+| [Sequence diagrams](docs/diagrams/sequence.md) | Login, booking, cancellation, review |
+| [Class diagram](docs/diagrams/class.md) | Entities and server modules |
+| [Activity diagram](docs/diagrams/activity.md) | From search to voucher |
+| [ERD](docs/diagrams/erd.md) | Database tables and relationships |
+| [Architecture](docs/diagrams/architecture.md) | System and deployment view |
+| [Backlog](docs/BACKLOG.md) | Product backlog |
+| [Milestones](docs/MILESTONES.md) | Sprints and delivered pull requests |
+| [Scrum notes](docs/scrum/README.md) | Meeting notes |
+| [Deployment](docs/DEPLOYMENT.md) | How to put TravelGo online |
+
+## 🌐 Live Demo
+
+Coming soon.
 
 ## 🌿 Git Workflow
 
