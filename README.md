@@ -3,6 +3,12 @@
 
 TravelGo is a web platform that helps users discover hotels in Egypt, compare prices, and book their perfect stay. Guests can search and filter hotels, check room availability, book with a live price summary, manage or cancel reservations, save favorite hotels, leave reviews, and print a booking voucher. Admins manage hotels, rooms, images and reservations from a dashboard.
 
+## 🌐 Live Demo
+
+**👉 https://travelgo-gqhuhwf2hsdgh5fp.belgiumcentral-01.azurewebsites.net**
+
+Hosted on **Microsoft Azure** (App Service + Azure Database for MySQL) through **Azure for Students**, part of the GitHub Student Developer Pack.
+
 ## 🧰 Tech Stack
 
 | Layer | Technology |
@@ -11,6 +17,8 @@ TravelGo is a web platform that helps users discover hotels in Egypt, compare pr
 | Backend | Node.js, Express 5 |
 | Database | MySQL 8 (`mysql2` connection pool) |
 | Authentication | JWT, passwords hashed with `bcryptjs` |
+| CI/CD | GitHub Actions |
+| Hosting | Azure App Service + Azure Database for MySQL |
 
 ## 🚀 Features
 
@@ -107,7 +115,9 @@ middleware/      JWT login and admin checks
 utils/           shared helpers (dates, tokens, availability, admin script)
 database/        schema.sql, seed.sql and extra data scripts
 Frontend/        website pages, scripts and styles
+tests/           unit and API tests
 docs/            requirements, diagrams, API, milestones, Scrum notes
+.github/         CI/CD workflow
 ```
 
 ## 🔌 API Overview
@@ -168,12 +178,6 @@ The Azure publish profile is stored as the GitHub repository secret `AZURE_WEBAP
 | [Milestones](docs/MILESTONES.md) | Sprints and delivered pull requests |
 | [Scrum notes](docs/scrum/README.md) | Meeting notes |
 | [Deployment](docs/DEPLOYMENT.md) | How to put TravelGo online |
-
-## 🌐 Live Demo
-
-**👉 https://travelgo-gqhuhwf2hsdgh5fp.belgiumcentral-01.azurewebsites.net**
-
-Hosted on **Microsoft Azure** (App Service + Azure Database for MySQL) through **Azure for Students**, part of the GitHub Student Developer Pack.
 
 ## 🌿 Git Workflow
 
