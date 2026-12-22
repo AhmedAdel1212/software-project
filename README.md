@@ -1,9 +1,16 @@
 # TravelGo 🌍
 ### Hotel Booking & Price Comparison Platform
 
-TravelGo is a web platform that helps users discover hotels, compare prices, and book their perfect stay.
+TravelGo is a web platform that helps users discover hotels in Egypt, compare prices, and book their perfect stay. Guests can search and filter hotels, check room availability, book with a live price summary, manage or cancel reservations, save favorite hotels, leave reviews, and print a booking voucher. Admins manage hotels, rooms, images and reservations from a dashboard.
 
-**Tech stack:** HTML, CSS, JavaScript · Node.js + Express · MySQL (mysql2)
+## 🧰 Tech Stack
+
+| Layer | Technology |
+|---|---|
+| Frontend | HTML, CSS, vanilla JavaScript |
+| Backend | Node.js, Express 5 |
+| Database | MySQL 8 (`mysql2` connection pool) |
+| Authentication | JWT, passwords hashed with `bcryptjs` |
 
 ## 🚀 Features
 
@@ -20,14 +27,37 @@ TravelGo is a web platform that helps users discover hotels, compare prices, and
 | 9 | Wishlist / saved hotels | Omar Saad |
 | 10 | Admin dashboard | Basel Mostafa |
 
-## ⚙️ Local setup
+## 👥 Team
 
-1. Install the packages:
+| Name | GitHub |
+|---|---|
+| Ahmed Adel (Team Leader) | [@AhmedAdel1212](https://github.com/AhmedAdel1212) |
+| Omar Saad | [@OmarTomsd](https://github.com/OmarTomsd) |
+| Mahmoud Hassaan | [@7oka6](https://github.com/7oka6) |
+| Muhammed Majdi Bdair | [@Muhammedmajdii](https://github.com/Muhammedmajdii) |
+| Basel Mostafa | [@baselmoustafabm123-create](https://github.com/baselmoustafabm123-create) |
+
+## ⚙️ Local Setup
+
+### Prerequisites
+- [Node.js](https://nodejs.org/) 20 or newer
+- [MySQL 8](https://dev.mysql.com/downloads/) (MySQL Workbench recommended)
+
+### Steps
+
+1. **Clone the repository**
+   ```bash
+   git clone https://github.com/AhmedAdel1212/software-project.git
+   cd software-project
    ```
+
+2. **Install the packages**
+   ```bash
    npm install
    ```
-2. Create a file named `.env` in the project folder:
-   ```
+
+3. **Create a `.env` file** in the project folder. It is git-ignored, so it is never committed.
+   ```env
    PORT=5000
    DB_HOST=localhost
    DB_USER=root
@@ -35,61 +65,72 @@ TravelGo is a web platform that helps users discover hotels, compare prices, and
    DB_NAME=travelgo
    JWT_SECRET=any_long_random_text
    JWT_EXPIRES_HOURS=24
+
+   # Only needed for "npm run create-admin"
+   ADMIN_EMAIL=admin@example.com
+   ADMIN_PASSWORD=choose_a_password
+   ADMIN_NAME=TravelGo Admin
    ```
-3. Create the database in MySQL Workbench: run `database/schema.sql`, then `database/seed.sql`.
-   Optional: `database/new_hotels.sql` (3 more hotels) and `database/real_photos.sql` (real photos).
-4. Start the server:
+   To generate a strong `JWT_SECRET`:
+   ```bash
+   node -e "console.log(require('crypto').randomBytes(32).toString('hex'))"
    ```
+
+4. **Create the database.** Run these files in this order in MySQL Workbench, or from the command line:
+   ```bash
+   mysql -u root -p < database/schema.sql
+   mysql -u root -p travelgo < database/seed.sql
+   mysql -u root -p travelgo < database/new_hotels.sql
+   mysql -u root -p travelgo < database/real_photos.sql
+   ```
+
+5. **(Optional) Create an admin account** for the admin dashboard:
+   ```bash
+   npm run create-admin
+   ```
+
+6. **Start the server**
+   ```bash
    npm start
    ```
-5. Open http://localhost:5000
-6. Optional admin account: add `ADMIN_EMAIL`, `ADMIN_NAME` and `ADMIN_PASSWORD` to `.env`, then run `npm run create-admin`.
+   During development, `npm run dev` restarts the server automatically when files change.
 
-## 📁 Project structure
+7. Open **http://localhost:5000** in your browser.
+
+## 📁 Project Structure
 
 ```
-server.js       Express server, loads each feature's route file
-db.js           MySQL connection pool
-routes/         API endpoints (one file per feature)
-middleware/     login (JWT) checks
-utils/          shared helpers (dates, tokens, availability, confirmation codes)
-database/       schema, seed data, extra hotels and photos
-Frontend/       the website pages, scripts and styles
-docs/           requirements, design diagrams, API, milestones, Scrum notes
+server.js        Express server; loads each feature's route file
+db.js            MySQL connection pool
+routes/          API endpoints (one file per feature)
+middleware/      JWT login and admin checks
+utils/           shared helpers (dates, tokens, availability, admin script)
+database/        schema.sql, seed.sql and extra data scripts
+Frontend/        website pages, scripts and styles
 ```
 
-## 📚 Documentation
+## 🔌 API Overview
 
-| Document | Contents |
-|---|---|
-| [SRS](docs/SRS.md) | Software Requirements Specification |
-| [Technical documentation](docs/TECHNICAL.md) | Architecture, security, business rules, configuration |
-| [API](docs/API.md) | Every endpoint |
-| [Use case diagram](docs/diagrams/use-case.md) | Actors and use cases |
-| [Sequence diagrams](docs/diagrams/sequence.md) | Login, booking, cancellation, review |
-| [Class diagram](docs/diagrams/class.md) | Entities and server modules |
-| [Activity diagram](docs/diagrams/activity.md) | From search to voucher |
-| [ERD](docs/diagrams/erd.md) | Database tables and relationships |
-| [Architecture](docs/diagrams/architecture.md) | System and deployment view |
-| [Backlog](docs/BACKLOG.md) | Product backlog |
-| [Milestones](docs/MILESTONES.md) | Sprints and delivered pull requests |
-| [Scrum notes](docs/scrum/README.md) | Meeting notes |
-| [Deployment](docs/DEPLOYMENT.md) | How to put TravelGo online |
+| Method | Endpoint | Description | Login |
+|---|---|---|---|
+| POST | `/register` | Create an account | – |
+| POST | `/login` | Log in and receive a JWT | – |
+| GET | `/me` | Current user | User |
+| GET | `/hotels` | List hotels | – |
+| GET | `/hotels/search` | Search, filter and sort hotels | – |
+| GET | `/hotels/:id` | Hotel details | – |
+| GET | `/hotels/:id/rooms` | Rooms and availability | – |
+| GET | `/hotels/:id/images` | Hotel and room photos | – |
+| GET | `/hotels/:id/reviews` | Reviews and rating | – |
+| POST | `/reviews` | Add a review | User |
+| GET | `/reservations/me` | My bookings (upcoming, past, cancelled) | User |
+| PATCH | `/reservations/:id/cancel` | Cancel a booking | User |
+| GET | `/reservations/:id/voucher` | Printable booking voucher | User |
+| GET, POST, DELETE | `/favorites` | Wishlist / saved hotels | User |
+| GET, POST, PUT, PATCH, DELETE | `/admin/...` | Stats, hotels, rooms, images, reservations | Admin |
 
-## 🌐 Live demo
+## 🌿 Git Workflow
 
-Coming soon.
-
-## 👥 Team Members
-
-| Name | Student ID |
-|---|---|
-| Ahmed Adel | 231000741 |
-| Omar Saad | 231000458 |
-| Muhammed Majdi Bdair | 231000681 |
-| Mahmoud Hassaan | 241001305 |
-| Basel Mostafa | 231000878 |
-
----
-
-**TravelGo – Find Your Stay. Compare. Travel.** ✈️
+- Each feature is developed on its own branch (`feature/<feature-name>`).
+- When a feature is finished, it is merged into `main` through a **Pull Request**.
+- Commit messages describe the change, e.g. `feat(reservations): add cancelled tab`.
