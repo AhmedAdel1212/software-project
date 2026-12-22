@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TravelGo | Hotel Details</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header id="site-header"></header>
+
+    <main class="details-container">
+        <div id="hotel-info">Loading hotel...</div>
+       
+        <section id="gallery" class="gallery"></section>
+
+        <h2 class="rooms-title">Available Rooms</h2>
+        <form id="availability-form" class="availability-bar">
+            <div class="filter-field">
+                <label for="d-checkin">Check in</label>
+                <input id="d-checkin" type="date" required>
+            </div>
+            <div class="filter-field">
+                <label for="d-checkout">Check out</label>
+                <input id="d-checkout" type="date" required>
+            </div>
+            <div class="filter-field filter-small">
+                <label for="d-guests">Guests</label>
+                <input id="d-guests" type="number" min="1" max="10" value="1">
+            </div>
+            <div class="filter-actions">
+                <button type="submit">Check Availability</button>
+            </div>
+        </form>
+        <p id="availability-note" class="results-count"></p>
+
+        <div id="rooms-list" class="hotels-grid">Loading rooms...</div>
+
+        <section id="reviews-section" class="reviews-section"></section>
+    </main>
+
+    <div id="lightbox" class="lightbox" hidden>
+        <button type="button" class="lightbox-close" aria-label="Close">×</button>
+        <button type="button" class="lightbox-prev" aria-label="Previous photo">‹</button>
+        <img id="lightbox-image" alt="">
+        <button type="button" class="lightbox-next" aria-label="Next photo">›</button>
+        <p id="lightbox-caption"></p>
+    </div>
+
+    <script src="config.js"></script>
+    <script src="nav.js"></script>
+    <script src="favorites.js"></script>
+    <script src="gallery.js"></script>
+    <script src="reviews.js"></script>
+    <script src="hotel-details.js"></script>
+</body>
+</html>
