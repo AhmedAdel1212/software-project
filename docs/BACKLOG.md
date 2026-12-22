@@ -1,6 +1,7 @@
 # Product Backlog
 
 The live backlog is kept on GitHub (Issues and the Projects board). This file is a summary.
+Each feature also has a GitHub issue (#35–#44), grouped into the milestones Sprint 1, Sprint 2 and Sprint 3.
 
 | ID | Item | Feature / area | Owner | Priority | Status |
 |---|---|---|---|---|---|
@@ -16,8 +17,8 @@ The live backlog is kept on GitHub (Issues and the Projects board). This file is
 | B-10 | Admin dashboard | Feature 10 | Basel Mostafa | Medium | Done (#18) |
 | B-11 | Automated test suite | Testing | Ahmed Adel, Omar Saad | High | Done |
 | B-12 | GitHub Actions CI (tests) | DevOps | Ahmed Adel, Omar Saad | High | Done |
-| B-12b | Automatic deployment (CD) | DevOps | Omar Saad | High | Open |
-| B-13 | Live deployment | DevOps | Omar Saad | High | Open |
+| B-12b | Automatic deployment (CD) | DevOps | Omar Saad | High | Done (#34) |
+| B-13 | Live deployment | DevOps | Omar Saad | High | Done (#34) |
 | B-14 | SRS, UML diagrams, ERD, architecture | Documentation | Ahmed Adel | High | Done |
 | B-15 | Technical and API documentation | Documentation | Ahmed Adel | Medium | Done |
-| B-16 | Milestones and Scrum notes | Agile | Whole team | Medium | In progress |
+| B-16 | Milestones and Scrum notes | Agile | Whole team | Medium | Done (#33) |
