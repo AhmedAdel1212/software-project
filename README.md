@@ -3,6 +3,12 @@
 
 TravelGo is a web platform that helps users discover hotels in Egypt, compare prices, and book their perfect stay. Guests can search and filter hotels, check room availability, book with a live price summary, manage or cancel reservations, save favorite hotels, leave reviews, and print a booking voucher. Admins manage hotels, rooms, images and reservations from a dashboard.
 
+## 🌐 Live Demo
+
+**👉 https://travelgo-gqhuhwf2hsdgh5fp.belgiumcentral-01.azurewebsites.net**
+
+Hosted on **Microsoft Azure** (App Service + Azure Database for MySQL) through **Azure for Students**, part of the GitHub Student Developer Pack.
+
 ## 🧰 Tech Stack
 
 | Layer | Technology |
@@ -11,6 +17,8 @@ TravelGo is a web platform that helps users discover hotels in Egypt, compare pr
 | Backend | Node.js, Express 5 |
 | Database | MySQL 8 (`mysql2` connection pool) |
 | Authentication | JWT, passwords hashed with `bcryptjs` |
+| CI/CD | GitHub Actions |
+| Hosting | Azure App Service + Azure Database for MySQL |
 
 ## 🚀 Features
 
@@ -107,7 +115,9 @@ middleware/      JWT login and admin checks
 utils/           shared helpers (dates, tokens, availability, admin script)
 database/        schema.sql, seed.sql and extra data scripts
 Frontend/        website pages, scripts and styles
+tests/           unit and API tests
 docs/            requirements, diagrams, API, milestones, Scrum notes
+.github/         CI/CD workflow
 ```
 
 ## 🔌 API Overview
@@ -141,7 +151,14 @@ npm test            # all 61 tests (needs MySQL; uses a separate travelgo_test d
 npm run test:unit   # unit tests only, no database needed
 ```
 
-GitHub Actions runs the tests on every push and pull request (`.github/workflows/ci.yml`).
+## 🔄 CI/CD
+
+The GitHub Actions workflow (`.github/workflows/ci.yml`) has two jobs:
+
+1. **Test**: on every push and pull request, it starts a MySQL database, checks the code and runs all the tests.
+2. **Deploy**: only on a push to `main`, and only if the tests passed, it deploys the app to Azure App Service.
+
+The Azure publish profile is stored as the GitHub repository secret `AZURE_WEBAPP_PUBLISH_PROFILE`. The database password and JWT secret are Azure app settings. None of them are in the code.
 
 ## 📚 Documentation
 
@@ -161,10 +178,6 @@ GitHub Actions runs the tests on every push and pull request (`.github/workflows
 | [Milestones](docs/MILESTONES.md) | Sprints and delivered pull requests |
 | [Scrum notes](docs/scrum/README.md) | Meeting notes |
 | [Deployment](docs/DEPLOYMENT.md) | How to put TravelGo online |
-
-## 🌐 Live Demo
-
-Coming soon.
 
 ## 🌿 Git Workflow
 
