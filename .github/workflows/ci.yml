@@ -1,7 +1,5 @@
 name: CI/CD
 
-# Runs the tests on every push and on every pull request to main.
-# After the tests pass on a push to main, deploys the app to Azure.
 on:
   push:
   pull_request:
@@ -12,7 +10,6 @@ jobs:
     name: Unit and API tests
     runs-on: ubuntu-latest
 
-    # A MySQL 8 database just for the tests
     services:
       mysql:
         image: mysql:8.0
@@ -59,7 +56,7 @@ jobs:
 
   deploy:
     name: Deploy to Azure
-    needs: test                       # only runs if every test passed
+    needs: test                      
     if: github.event_name == 'push' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     environment:
