@@ -92,4 +92,5 @@ Seven tables: `users`, `hotels`, `rooms`, `reservations`, `reviews`, `favorites`
 | `npm start` | Start the server |
 | `npm run dev` | Start and restart automatically on file changes |
 | `npm run create-admin` | Create or update the admin account from `.env` |
-| `npm test` | Run the tests |
+| `npm test` | Run all tests (see `docs/TESTING.md`) |
+| `npm run test:unit` | Run only the unit tests (no database needed) |

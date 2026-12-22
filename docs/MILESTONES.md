@@ -33,10 +33,11 @@ Dates and pull requests below are taken from the GitHub history of this reposito
 | Task | Owner | Status |
 |---|---|---|
 | Documentation: SRS, diagrams, technical and API docs, milestones | Ahmed Adel | Done in this branch |
-| Feature 3: Booking summary and live price (`routes/bookings.js`, `Frontend/booking.html`, `Frontend/booking.js`) | Ahmed Adel | Open |
-| Automated test suite | Ahmed Adel, Omar Saad | Open |
-| GitHub Actions CI/CD | Ahmed Adel, Omar Saad | Open |
-| Live deployment and final README link | Ahmed Adel | Open |
+| Feature 3: Booking summary and live price (`routes/bookings.js`, `Frontend/booking.html`, `Frontend/booking.js`) | Ahmed Adel | Done (#26) |
+| Automated test suite (61 tests, see `docs/TESTING.md`) | Ahmed Adel, Omar Saad | Done |
+| GitHub Actions CI (tests on every push and pull request) | Ahmed Adel, Omar Saad | Done |
+| Automatic deployment (CD) | Omar Saad | Open |
+| Live deployment and final README link | Omar Saad, Ahmed Adel | Open |
 | Scrum meeting notes (`docs/scrum/`) | Whole team | Open |
 
 Update the Status column as each task is finished.
