@@ -7,4 +7,5 @@ Write only what really happened in the meeting: who attended, what each person d
 
 | Date | Type | File |
 |---|---|---|
-| | Sprint planning / Daily / Review / Retrospective | |
+| 2026-12-21 | Sprint planning (online) | [2026-12-21.md](2026-12-21.md) |
+| 2026-12-22 | Daily stand-up and sprint review (online) | [2026-12-22.md](2026-12-22.md) |
