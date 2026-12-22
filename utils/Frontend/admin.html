@@ -1,0 +1,140 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TravelGo | Admin Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="admin.css">
+</head>
+<body>
+    <header id="site-header"></header>
+
+    <main class="admin-container">
+        <h1>Admin Dashboard</h1>
+        <p id="admin-message" class="form-message"></p>
+
+        <div class="tabs" role="tablist">
+            <button type="button" class="tab active" data-panel="panel-dashboard">Dashboard</button>
+            <button type="button" class="tab" data-panel="panel-reservations">Reservations</button>
+            <button type="button" class="tab" data-panel="panel-hotels">Hotels &amp; Rooms</button>
+        </div>
+
+        <!-- DASHBOARD -->
+        <section id="panel-dashboard" class="admin-panel">
+            <div id="stat-cards" class="stat-cards">Loading statistics...</div>
+
+            <div class="admin-columns">
+                <div class="admin-box">
+                    <h2>Revenue by month</h2>
+                    <div id="monthly-chart" class="bar-chart"></div>
+                </div>
+                <div class="admin-box">
+                    <h2>Most booked cities</h2>
+                    <div id="city-list"></div>
+                </div>
+            </div>
+
+            <div class="admin-box">
+                <h2>Hotels performance <span class="muted" id="occupancy-month"></span></h2>
+                <div class="table-wrap">
+                    <table class="admin-table">
+                        <thead>
+                            <tr><th>Hotel</th><th>City</th><th>Rooms</th><th>Bookings</th><th>Revenue</th><th>Occupancy (this month)</th></tr>
+                        </thead>
+                        <tbody id="hotel-stats"></tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- RESERVATIONS -->
+        <section id="panel-reservations" class="admin-panel" hidden>
+            <form id="reservation-filters" class="admin-toolbar">
+                <select id="res-status">
+                    <option value="all">All reservations</option>
+                    <option value="upcoming">Upcoming</option>
+                    <option value="past">Completed</option>
+                    <option value="cancelled">Cancelled</option>
+                </select>
+                <input id="res-search" type="search" placeholder="Search guest, email, hotel or code">
+                <button type="submit">Search</button>
+            </form>
+            <div class="table-wrap">
+                <table class="admin-table">
+                    <thead>
+                        <tr><th>Code</th><th>Guest</th><th>Hotel / Room</th><th>Dates</th><th>Guests</th><th>Total</th><th>Status</th><th></th></tr>
+                    </thead>
+                    <tbody id="reservation-rows"></tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- HOTELS & ROOMS -->
+        <section id="panel-hotels" class="admin-panel" hidden>
+            <div class="admin-columns admin-columns-hotels">
+                <div class="admin-box">
+                    <h2 id="hotel-form-title">Add hotel</h2>
+                    <form id="hotel-form" class="admin-form">
+                        <input type="hidden" id="hotel-id">
+                        <label>Name <input id="hotel-name" required maxlength="150"></label>
+                        <label>City <input id="hotel-city" required maxlength="100"></label>
+                        <label>Address <input id="hotel-address" maxlength="255"></label>
+                        <label>Description <textarea id="hotel-description" rows="3" maxlength="2000"></textarea></label>
+                        <label>Cover image <input id="hotel-image" maxlength="255" placeholder="images/hotels/my-hotel.jpg or https://..."></label>
+                        <div class="modal-actions">
+                            <button type="button" id="hotel-form-reset" class="button-secondary">Clear</button>
+                            <button type="submit">Save hotel</button>
+                        </div>
+                    </form>
+                </div>
+
+                <div class="admin-box">
+                    <h2>Hotels</h2>
+                    <div class="table-wrap">
+                        <table class="admin-table">
+                            <thead><tr><th>#</th><th>Hotel</th><th>Rooms</th><th>Bookings</th><th></th></tr></thead>
+                            <tbody id="hotel-rows"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Shown after "Manage" is clicked on a hotel -->
+            <div id="hotel-manage" class="admin-box" hidden>
+                <h2>Rooms of <span id="manage-hotel-name"></span></h2>
+
+                <form id="room-form" class="admin-toolbar">
+                    <input type="hidden" id="room-id">
+                    <input id="room-type" placeholder="Room type" required maxlength="100">
+                    <input id="room-price" type="number" min="1" step="0.01" placeholder="Price / night (EGP)" required>
+                    <input id="room-capacity" type="number" min="1" max="20" placeholder="Capacity" required>
+                    <input id="room-image" maxlength="255" placeholder="Image (optional)">
+                    <button type="submit" id="room-submit">Add room</button>
+                    <button type="button" id="room-form-reset" class="button-secondary">Clear</button>
+                </form>
+
+                <div class="table-wrap">
+                    <table class="admin-table">
+                        <thead><tr><th>#</th><th>Type</th><th>Price</th><th>Capacity</th><th>Image</th><th></th></tr></thead>
+                        <tbody id="room-rows"></tbody>
+                    </table>
+                </div>
+
+                <h2 class="admin-subtitle">Gallery photos</h2>
+                <form id="image-form" class="admin-toolbar">
+                    <input id="image-url" placeholder="images/hotels/photo.jpg or https://..." required maxlength="255">
+                    <input id="image-caption" placeholder="Caption (optional)" maxlength="150">
+                    <button type="submit">Add photo</button>
+                </form>
+                <div id="image-list" class="admin-images"></div>
+            </div>
+        </section>
+    </main>
+
+    <script src="config.js"></script>
+    <script src="nav.js"></script>
+    <script src="admin.js"></script>
+</body>
+</html>
