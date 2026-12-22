@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TravelGo | Hotels</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header id="site-header"></header>
+
+    <section class="hotels-header">
+        <h1>Explore Hotels</h1>
+        <p>Find the perfect hotel for your next journey.</p>
+    </section>
+
+    <!-- Feature 5 (Omar): filters and sorting -->
+    <form id="filters" class="filter-bar">
+        <div class="filter-field filter-wide">
+            <label for="f-city">Destination or hotel</label>
+            <input id="f-city" type="text" placeholder="e.g. Cairo">
+        </div>
+        <div class="filter-field">
+            <label for="f-checkin">Check in</label>
+            <input id="f-checkin" type="date">
+        </div>
+        <div class="filter-field">
+            <label for="f-checkout">Check out</label>
+            <input id="f-checkout" type="date">
+        </div>
+        <div class="filter-field filter-small">
+            <label for="f-guests">Guests</label>
+            <input id="f-guests" type="number" min="1" max="10" placeholder="Any">
+        </div>
+        <div class="filter-field filter-small">
+            <label for="f-min">Min price</label>
+            <input id="f-min" type="number" min="0" step="100" placeholder="EGP">
+        </div>
+        <div class="filter-field filter-small">
+            <label for="f-max">Max price</label>
+            <input id="f-max" type="number" min="0" step="100" placeholder="EGP">
+        </div>
+        <div class="filter-field">
+            <label for="f-rating">Rating</label>
+            <select id="f-rating">
+                <option value="">Any rating</option>
+                <option value="3">3+ stars</option>
+                <option value="4">4+ stars</option>
+                <option value="4.5">4.5+ stars</option>
+            </select>
+        </div>
+        <div class="filter-field">
+            <label for="f-sort">Sort by</label>
+            <select id="f-sort">
+                <option value="recommended">Recommended</option>
+                <option value="price_asc">Price: low to high</option>
+                <option value="price_desc">Price: high to low</option>
+                <option value="rating_desc">Top rated</option>
+                <option value="name_asc">Name (A-Z)</option>
+            </select>
+        </div>
+        <div class="filter-actions">
+            <button type="submit">Apply</button>
+            <button type="button" id="clear-filters" class="button-secondary">Clear</button>
+        </div>
+    </form>
+
+    <main class="hotels-container">
+        <p id="results-count" class="results-count"></p>
+        <div id="hotels-list" class="hotels-grid">
+            <p>Loading hotels...</p>
+        </div>
+    </main>
+
+    <script src="config.js"></script>
+    <script src="nav.js"></script>
+    <script src="favorites.js"></script>
+    <script src="hotels.js"></script>
+</body>
+</html>
