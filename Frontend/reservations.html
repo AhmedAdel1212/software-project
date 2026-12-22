@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TravelGo | My Reservations</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header id="site-header"></header>
+
+    <main class="hotels-container">
+        <h1>My Reservations</h1>
+
+        <!-- Feature 4 (Muhammed): booking history tabs -->
+        <div class="tabs" role="tablist">
+            <button type="button" class="tab active" data-section="upcoming" role="tab">
+                Upcoming <span class="tab-count" id="count-upcoming">0</span>
+            </button>
+            <button type="button" class="tab" data-section="past" role="tab">
+                Past <span class="tab-count" id="count-past">0</span>
+            </button>
+            <button type="button" class="tab" data-section="cancelled" role="tab">
+                Cancelled <span class="tab-count" id="count-cancelled">0</span>
+            </button>
+        </div>
+
+        <div id="reservations-list" class="hotels-grid">
+            Loading reservations...
+        </div>
+    </main>
+
+    <!-- Feature 6 (Muhammed): write a review -->
+    <div id="review-modal" class="modal" hidden>
+        <form id="review-form" class="modal-box">
+            <h2>Rate your stay</h2>
+            <p id="review-hotel-name"></p>
+
+            <div class="star-picker" id="star-picker">
+                <button type="button" data-value="1" aria-label="1 star">★</button>
+                <button type="button" data-value="2" aria-label="2 stars">★</button>
+                <button type="button" data-value="3" aria-label="3 stars">★</button>
+                <button type="button" data-value="4" aria-label="4 stars">★</button>
+                <button type="button" data-value="5" aria-label="5 stars">★</button>
+            </div>
+
+            <label for="review-comment">Your review (optional)</label>
+            <textarea id="review-comment" maxlength="1000" rows="5"
+                placeholder="What did you like? What could be better?"></textarea>
+
+            <p id="review-message" class="form-message"></p>
+
+            <div class="modal-actions">
+                <button type="button" id="review-cancel" class="button-secondary">Close</button>
+                <button type="submit">Submit Review</button>
+            </div>
+        </form>
+    </div>
+
+    <script src="config.js"></script>
+    <script src="nav.js"></script>
+    <script src="reservations.js"></script>
+</body>
+</html>
