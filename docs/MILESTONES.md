@@ -32,12 +32,15 @@ Dates and pull requests below are taken from the GitHub history of this reposito
 
 | Task | Owner | Status |
 |---|---|---|
-| Documentation: SRS, diagrams, technical and API docs, milestones | Ahmed Adel | Done in this branch |
+| Documentation: SRS, diagrams, technical and API docs, milestones | Ahmed Adel | Done (#23) |
 | Feature 3: Booking summary and live price (`routes/bookings.js`, `Frontend/booking.html`, `Frontend/booking.js`) | Ahmed Adel | Done (#26) |
 | Automated test suite (61 tests, see `docs/TESTING.md`) | Ahmed Adel, Omar Saad | Done |
 | GitHub Actions CI (tests on every push and pull request) | Ahmed Adel, Omar Saad | Done |
-| Automatic deployment (CD) | Omar Saad | Open |
-| Live deployment and final README link | Omar Saad, Ahmed Adel | Open |
-| Scrum meeting notes (`docs/scrum/`) | Whole team | Open |
+| Automatic deployment (CD): deploy job in `.github/workflows/ci.yml` | Omar Saad | Done (#34) |
+| Live deployment on Azure and README link | Omar Saad | Done (#34) |
+| Scrum meeting notes (`docs/scrum/`) | Whole team | Done (#33) |
 
-Update the Status column as each task is finished.
+**Result:** the test suite runs on every push and pull request, and every push to `main` that passes the tests is deployed automatically to
+https://travelgo-gqhuhwf2hsdgh5fp.belgiumcentral-01.azurewebsites.net
+
+On GitHub, these sprints are the milestones **Sprint 1 – Basic website**, **Sprint 2 – Ten features** and **Sprint 3 – Testing & Deployment**.
