@@ -1,0 +1,57 @@
+name: CI
+
+# Runs the tests on every push and on every pull request to main
+on:
+  push:
+  pull_request:
+    branches: [main]
+
+jobs:
+  test:
+    name: Unit and API tests
+    runs-on: ubuntu-latest
+
+    # A MySQL 8 database just for the tests
+    services:
+      mysql:
+        image: mysql:8.0
+        env:
+          MYSQL_ROOT_PASSWORD: root
+        ports:
+          - 3306:3306
+        options: >-
+          --health-cmd="mysqladmin ping -h 127.0.0.1 -proot"
+          --health-interval=5s
+          --health-timeout=5s
+          --health-retries=20
+
+    env:
+      DB_HOST: 127.0.0.1
+      DB_PORT: 3306
+      DB_USER: root
+      DB_PASSWORD: root
+      DB_NAME: travelgo
+      TEST_DB_NAME: travelgo_test
+      JWT_SECRET: ci-only-secret-not-used-in-production
+
+    steps:
+      - name: Get the code
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install packages
+        run: npm ci
+
+      - name: Check JavaScript syntax
+        run: |
+          for file in server.js db.js routes/*.js middleware/*.js utils/*.js; do
+            node --check "$file"
+          done
+
+      - name: Run tests
+        run: npm test

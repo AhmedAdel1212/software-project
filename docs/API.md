@@ -15,7 +15,7 @@ All requests and responses use JSON. Errors return a status code and `{ "message
 
 | Method | Endpoint | Auth | Body | Description |
 |---|---|---|---|---|
-| POST | `/register` | — | `name, email, password` | Create an account. Password at least 6 characters. `201` on success, `400` invalid input or e-mail already exists. |
+| POST | `/register` | — | `name, email, password` | Create an account. Password at least 6 characters. `201` on success, `400` invalid input, `409` e-mail already exists. |
 | POST | `/login` | — | `email, password` | Returns `{ token, user }`. `401` on wrong e-mail or password. |
 | GET | `/me` | 🔒 | — | Returns the logged-in user `{ user }`. |
 

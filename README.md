@@ -134,6 +134,15 @@ docs/            requirements, diagrams, API, milestones, Scrum notes
 
 Full details: [docs/API.md](docs/API.md)
 
+## 🧪 Tests
+
+```bash
+npm test            # all 61 tests (needs MySQL; uses a separate travelgo_test database)
+npm run test:unit   # unit tests only, no database needed
+```
+
+GitHub Actions runs the tests on every push and pull request (`.github/workflows/ci.yml`).
+
 ## 📚 Documentation
 
 | Document | Contents |
@@ -147,6 +156,7 @@ Full details: [docs/API.md](docs/API.md)
 | [Activity diagram](docs/diagrams/activity.md) | From search to voucher |
 | [ERD](docs/diagrams/erd.md) | Database tables and relationships |
 | [Architecture](docs/diagrams/architecture.md) | System and deployment view |
+| [Testing report](docs/TESTING.md) | Test cases and results |
 | [Backlog](docs/BACKLOG.md) | Product backlog |
 | [Milestones](docs/MILESTONES.md) | Sprints and delivered pull requests |
 | [Scrum notes](docs/scrum/README.md) | Meeting notes |
