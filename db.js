@@ -9,8 +9,10 @@ const pool = mysql.createPool({
     database: process.env.DB_NAME || "travelgo",
     waitForConnections: true,
     connectionLimit: 10,
-    
-    dateStrings: true
+    dateStrings: true,
+    // Azure Database for MySQL: set DB_SSL=true to connect over TLS
+    // (not needed for a local MySQL)
+    ssl: process.env.DB_SSL === "true" ? { rejectUnauthorized: true } : undefined
 });
 
 module.exports = pool;

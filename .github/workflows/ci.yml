@@ -1,6 +1,7 @@
-name: CI
+name: CI/CD
 
-# Runs the tests on every push and on every pull request to main
+# Runs the tests on every push and on every pull request to main.
+# After the tests pass on a push to main, deploys the app to Azure.
 on:
   push:
   pull_request:
@@ -55,3 +56,33 @@ jobs:
 
       - name: Run tests
         run: npm test
+
+  deploy:
+    name: Deploy to Azure
+    needs: test                       # only runs if every test passed
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    environment:
+      name: production
+      url: https://travelgo-gqhuhwf2hsdgh5fp.belgiumcentral-01.azurewebsites.net
+
+    steps:
+      - name: Get the code
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js (same version as Azure)
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+
+      - name: Install production packages
+        run: npm ci --omit=dev
+
+      - name: Deploy to Azure Web App
+        uses: azure/webapps-deploy@v3
+        with:
+          app-name: travelgo
+          # The publish profile is a GitHub repository secret, never stored in the code
+          publish-profile: ${{ secrets.AZURE_WEBAPP_PUBLISH_PROFILE }}
+          package: .

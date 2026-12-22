@@ -141,7 +141,14 @@ npm test            # all 61 tests (needs MySQL; uses a separate travelgo_test d
 npm run test:unit   # unit tests only, no database needed
 ```
 
-GitHub Actions runs the tests on every push and pull request (`.github/workflows/ci.yml`).
+## 🔄 CI/CD
+
+The GitHub Actions workflow (`.github/workflows/ci.yml`) has two jobs:
+
+1. **Test**: on every push and pull request, it starts a MySQL database, checks the code and runs all the tests.
+2. **Deploy**: only on a push to `main`, and only if the tests passed, it deploys the app to Azure App Service.
+
+The Azure publish profile is stored as the GitHub repository secret `AZURE_WEBAPP_PUBLISH_PROFILE`. The database password and JWT secret are Azure app settings. None of them are in the code.
 
 ## 📚 Documentation
 
@@ -164,7 +171,9 @@ GitHub Actions runs the tests on every push and pull request (`.github/workflows
 
 ## 🌐 Live Demo
 
-Coming soon.
+**👉 https://travelgo-gqhuhwf2hsdgh5fp.belgiumcentral-01.azurewebsites.net**
+
+Hosted on **Microsoft Azure** (App Service + Azure Database for MySQL) through **Azure for Students**, part of the GitHub Student Developer Pack.
 
 ## 🌿 Git Workflow
 
