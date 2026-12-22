@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TravelGo | Find Your Perfect Stay</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header id="site-header"></header>
+
+    <section class="hero">
+        <div class="hero-content">
+            <p class="subtitle">YOUR NEXT JOURNEY STARTS HERE</p>
+            <h1>Find Your Perfect <span>Stay</span></h1>
+
+            <p class="description">
+                Discover amazing hotels, compare prices, and book
+                your next unforgettable experience.
+            </p>
+
+            <div class="search-box">
+                <div class="search-field">
+                    <label for="destination">Destination</label>
+                    <input id="destination" type="text" placeholder="Where are you going?">
+                </div>
+
+                <div class="search-field">
+                    <label for="checkIn">Check In</label>
+                    <input id="checkIn" type="date">
+                </div>
+
+                <div class="search-field">
+                    <label for="checkOut">Check Out</label>
+                    <input id="checkOut" type="date">
+                </div>
+
+                <div class="search-field search-field-small">
+                    <label for="guests">Guests</label>
+                    <input id="guests" type="number" min="1" max="10" value="1">
+                </div>
+
+                <button type="button" id="searchButton">Search Hotels</button>
+            </div>
+        </div>
+    </section>
+
+    <section class="features">
+        <div class="feature">
+            <h3>🏨 Amazing Hotels</h3>
+            <p>Discover hotels around the world.</p>
+        </div>
+
+        <div class="feature">
+            <h3>💰 Best Prices</h3>
+            <p>Compare prices and find great deals.</p>
+        </div>
+
+        <div class="feature">
+            <h3>✈️ Easy Booking</h3>
+            <p>Book your next trip with ease.</p>
+        </div>
+    </section>
+
+    <footer>
+        <p>© 2026 TravelGo. All Rights Reserved.</p>
+    </footer>
+
+    <script src="config.js"></script>
+    <script src="nav.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
