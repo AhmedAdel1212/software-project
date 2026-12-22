@@ -44,9 +44,8 @@ Non-numeric filters return `400 Filters must be numbers`.
 
 | Method | Endpoint | Auth | Body | Description |
 |---|---|---|---|---|
+| GET | `/rooms/:id` | — | — | Room with its hotel name, city and address, for the booking summary. `404` if not found. |
 | POST | `/reservations` | 🔒 | `room_id, check_in, check_out, guests` | Book a room. The server checks the dates, the room capacity and overlapping bookings, and calculates the price. `201` created, `400` invalid, `409` room already booked. |
-
-> `routes/bookings.js` is loaded by `server.js` when the file is present in the `routes/` folder.
 
 ## My reservations (Feature 4) · `routes/reservations.js`
 
